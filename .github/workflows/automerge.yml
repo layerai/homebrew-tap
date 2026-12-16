@@ -1,0 +1,21 @@
+name: automerge
+
+# Release PRs that GoReleaser opens (branches named orc-<version>) merge on their own once the
+# required checks pass. PRs from forks never match.
+on:
+  pull_request:
+    types: [opened, reopened]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  enable:
+    if: github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'orc-')
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh pr merge --auto --squash "$PR"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.html_url }}
