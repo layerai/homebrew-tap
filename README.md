@@ -3,8 +3,12 @@
 Homebrew casks for Layer AI's open source tools.
 
 ```sh
+brew trust layerai/tap
 brew install layerai/tap/orc
 ```
+
+Homebrew 7 loads casks only from taps you trust, so skipping `brew trust` gives
+`No available formula or cask`.
 
 | Cask | Description |
 | --- | --- |
